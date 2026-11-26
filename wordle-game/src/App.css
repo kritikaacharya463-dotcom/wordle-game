@@ -1,0 +1,210 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #121213;
+  color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 540px;
+  padding: 20px 16px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app-header {
+  width: 100%;
+  text-align: center;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #3a3a3c;
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+
+/* 6x5 Game Board Grid */
+.game-board {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.board-row,
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.tile {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #3a3a3c;
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.12s ease;
+}
+
+.tile.filled,
+.tile.active {
+  border-color: #565758;
+  transform: scale(1.03);
+}
+
+/* Evaluated Tile & Virtual Key Color States */
+.tile.correct,
+.key.correct {
+  background-color: #538d4e;
+  border-color: #538d4e;
+  color: #ffffff;
+}
+
+.tile.present,
+.key.present {
+  background-color: #b59f3b;
+  border-color: #b59f3b;
+  color: #ffffff;
+}
+
+.tile.absent,
+.key.absent {
+  background-color: #3a3a3c;
+  border-color: #3a3a3c;
+  color: #d7dadc;
+}
+
+/* On-Screen Virtual Keyboard */
+.keyboard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.key {
+  height: 54px;
+  min-width: 40px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 4px;
+  background-color: #818384;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.key:hover {
+  opacity: 0.9;
+}
+
+.key.large,
+.key.wide {
+  min-width: 66px;
+  font-size: 0.8rem;
+}
+
+/* Win / Loss Modal Overlay */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 360px;
+  background-color: #1e1e20;
+  border: 1px solid #3a3a3c;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.modal-content h2 {
+  font-size: 1.45rem;
+  margin-bottom: 10px;
+}
+
+.modal-content p {
+  font-size: 1rem;
+  margin-bottom: 18px;
+  color: #e2e3e5;
+}
+
+.modal-content button {
+  background-color: #538d4e;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-content button:hover {
+  background-color: #609e5a;
+}
+
+@media (max-width: 480px) {
+  .tile {
+    width: 50px;
+    height: 50px;
+    font-size: 1.65rem;
+  }
+
+  .key {
+    height: 48px;
+    min-width: 28px;
+    padding: 0 6px;
+    font-size: 0.8rem;
+  }
+
+  .key.large,
+  .key.wide {
+    min-width: 52px;
+    font-size: 0.72rem;
+  }
+}
